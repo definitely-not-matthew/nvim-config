@@ -67,16 +67,9 @@ return {
     config = function()
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-      local lspconfig = require("lspconfig")
+      vim.lsp.config("*", { capabilities = capabilities })
 
-      lspconfig.lua_ls.setup({ capabilities = capabilities })
-      lspconfig.html.setup({ capabilities = capabilities })
-      lspconfig.ts_ls.setup({ capabilities = capabilities })
-      lspconfig.omnisharp.setup({ capabilities = capabilities })
-      lspconfig.powershell_es.setup({ capabilities = capabilities })
-      lspconfig.python.setup({ capabilities = capabilities })
-      lspconfig.jsonls.setup({
-        capabilities = capabilities,
+      vim.lsp.config("jsonls", {
         settings = {
           json = {
             schemas = require("schemastore").json.schemas(),
@@ -91,19 +84,15 @@ return {
           }
         }
       })
-      vim.lsp.handlers["textDocument/publishDiagnostics"] =
-          vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
-            underline = true,
-            virtual_text = {
-              spacing = 5,
-              severity = { min = vim.diagnostic.severity.warn },
-            },
-            update_in_insert = true,
-          })
-      -- I'll be honest chat gpt wrote this section of the config..
-      -- Add eslint-lsp configuration
-      lspconfig.eslint.setup({
-        capabilities = capabilities,
+      vim.diagnostic.config({
+        underline = true,
+        virtual_text = {
+          spacing = 5,
+          severity = { min = vim.diagnostic.severity.WARN },
+        },
+        update_in_insert = true,
+      })
+      vim.lsp.config("eslint", {
         on_attach = function(client, bufnr)
           -- Automatically format files on save if eslint is attached
           if client.server_capabilities.documentFormattingProvider then
@@ -119,6 +108,10 @@ return {
             packageManager = "yarn", -- Or "npm" or "pnpm"
           },
         },
+      })
+      vim.lsp.enable({
+        "lua_ls", "html", "ts_ls", "omnisharp", "powershell_es",
+        "jedi_language_server", "jsonls", "eslint",
       })
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
