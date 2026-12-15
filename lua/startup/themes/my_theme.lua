@@ -1,10 +1,13 @@
 local content_backup = {
-            " ███╗   ██╗ ███████╗ ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗",
-            " ████╗  ██║ ██╔════╝██╔═══██╗ ██║   ██║ ██║ ████╗ ████║",
-            " ██╔██╗ ██║ █████╗  ██║   ██║ ██║   ██║ ██║ ██╔████╔██║",
-            " ██║╚██╗██║ ██╔══╝  ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║",
-            " ██║ ╚████║ ███████╗╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║",
-            " ╚═╝  ╚═══╝ ╚══════╝ ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝",
+  "                    ▄▄▄▄▄▄▄                         ",
+  " ███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗",
+  " ████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║",
+  " ██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║",
+  " ██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║",
+  " ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║",
+  " ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝",
+  "                    ▀▀▀▀▀▀▀                         ",
+  "      ⚡  e d i t   a t   t h e   s p e e d   o f   t h o u g h t  ⚡",
 }
 
 --Unfortunately it is way too long :(
@@ -79,7 +82,7 @@ local settings = {
         title = "Header",
         margin = 5,
         content = content_backup,
-        highlight = "Statement",
+        highlight = "StartupHeader",
         default_color = "",
         oldfiles_amount = 0,
     },
@@ -110,7 +113,10 @@ local settings = {
         fold_section = false,
         title = "Footer",
         margin = 5,
-        content = { "startup.nvim" },
+        content = {
+          "v" .. vim.version().major .. "." .. vim.version().minor .. "." .. vim.version().patch
+            .. "  ·  " .. (function() local ok, l = pcall(require, "lazy") return ok and (l.stats().count .. " plugins") or "" end)(),
+          "" },
         highlight = "Number",
         default_color = "",
         oldfiles_amount = 0,
@@ -131,7 +137,7 @@ local settings = {
         open_help = "?",
     },
     colors = {
-        background = "#1f2227",
+        background = "#0d1117",
         folded_section = "#56b6c2",
     },
     parts = { "header", "body", "footer" },

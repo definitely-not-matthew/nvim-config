@@ -57,3 +57,11 @@ local function print_plugins()
 end
 
 -- print_plugins()
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.softtabstop = 4
+vim.opt.expandtab = true
+vim.opt.scrolloff = 10
+vim.opt.sidescrolloff = 8
+vim.opt.cursorline = true
+vim.opt.showtabline = 2
